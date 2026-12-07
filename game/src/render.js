@@ -375,7 +375,7 @@ function drawBall(ctx, world) {
   for (let i = 0; i < b.trail.length; i += 1) {
     const t = b.trail[i];
     const k = i / b.trail.length;
-    ctx.globalAlpha = k * 0.22;
+    ctx.globalAlpha = k * 0.3;
     ctx.fillStyle = '#eafff7';
     ctx.beginPath();
     ctx.arc(t.x, t.y, BALL_R * (0.35 + k * 0.55), 0, TAU);
@@ -526,9 +526,9 @@ function drawHUD(ctx, world) {
 function drawTitle(ctx, world) {
   ctx.save();
   const shade = ctx.createLinearGradient(0, HUD_H, 0, HEIGHT);
-  shade.addColorStop(0, 'rgba(2, 10, 15, 0.52)');
-  shade.addColorStop(0.45, 'rgba(2, 10, 15, 0.72)');
-  shade.addColorStop(1, 'rgba(2, 8, 12, 0.9)');
+  shade.addColorStop(0, 'rgba(2, 10, 15, 0.26)');
+  shade.addColorStop(0.45, 'rgba(2, 10, 15, 0.42)');
+  shade.addColorStop(1, 'rgba(2, 8, 12, 0.58)');
   ctx.fillStyle = shade;
   ctx.fillRect(0, HUD_H, WIDTH, HEIGHT - HUD_H);
 
@@ -698,8 +698,8 @@ function drawEnd(ctx, world) {
 }
 
 function drawHint(ctx) {
-  fillRR(ctx, 356, 774, 568, 20, 10, 'rgba(2, 12, 17, 0.68)');
-  text(ctx, 'WASD RUN  ·  SPACE SHOOT  ·  X PASS  ·  SHIFT SPRINT  ·  CLICK TO AIM  ·  ESC PAUSE', 640, 788, 9.5, 'rgba(214, 239, 244, 0.64)', 'center', 700);
+  fillRR(ctx, 356, 722, 568, 20, 10, 'rgba(2, 12, 17, 0.68)');
+  text(ctx, 'WASD RUN  ·  SPACE SHOOT  ·  X PASS  ·  SHIFT SPRINT  ·  CLICK TO AIM  ·  ESC PAUSE', 640, 736, 9.5, 'rgba(214, 239, 244, 0.64)', 'center', 700);
 }
 
 export function render(ctx, world, input) {

@@ -235,6 +235,7 @@ setInterval(() => {
 }, 500);
 
 window.__solar = {
+  get time() { return world.time; },
   get phase() { return world.phase; },
   get score() { return { ...world.score }; },
   get clock() { return world.clock; },
